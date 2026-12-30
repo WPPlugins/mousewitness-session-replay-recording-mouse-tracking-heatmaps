@@ -1,0 +1,16 @@
+{
+  "name": "mousewitness-session-replay-recording-mouse-tracking-heatmaps",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MouseWitness – Session Replay & Heatmaps for WordPress: the admin screen and the Dashboard widget.",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "build": "wp-scripts build admin=./src/admin.js widget=./src/widget.js --output-path=build",
+    "start": "wp-scripts start admin=./src/admin.js widget=./src/widget.js --output-path=build",
+    "lint:js": "wp-scripts lint-js ./src",
+    "make-pot": "wp i18n make-pot . languages/mousewitness-session-replay-recording-mouse-tracking-heatmaps.pot --exclude=node_modules,vendor,tests,src"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "36.1.0"
+  }
+}

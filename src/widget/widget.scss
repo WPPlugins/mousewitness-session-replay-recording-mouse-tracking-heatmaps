@@ -1,0 +1,113 @@
+// The Dashboard widget, in the screen's look (variant A).
+@use "../admin/shared" as *;
+
+#mousewitness_odd_sessions .inside {
+	margin: 0;
+	padding: 0;
+}
+
+.mousewitness-root {
+	.mw-w {
+		font-size: 14.5px;
+	}
+
+	.mw-w__band {
+		position: relative;
+		height: 92px;
+		padding: 14px 16px;
+		overflow: hidden;
+		background: $acc;
+		color: $onacc;
+	}
+
+	.mw-w__fig {
+		display: flex;
+		align-items: baseline;
+		gap: 10px;
+
+		b {
+			font-size: 34px;
+			font-weight: 740;
+			line-height: 1;
+		}
+	}
+
+	.mw-w__status {
+		display: flex;
+		align-items: center;
+		gap: 7px;
+		margin-top: 6px;
+		font-size: 13.5px;
+
+		.mw-dot {
+			width: 8px;
+			height: 8px;
+		}
+	}
+
+	.mw-w__mascot {
+		position: absolute;
+		inset-inline-end: 12px;
+		bottom: -28px;
+		width: 86px;
+		height: 86px;
+	}
+
+	.mw-w__rows {
+		padding: 0 16px;
+	}
+
+	.mw-w__empty {
+		padding: 14px 0 4px;
+		color: $mut;
+	}
+
+	.mw-w__foot {
+		display: flex;
+		justify-content: space-between;
+		gap: 12px;
+		padding: 12px 16px 14px;
+
+		a {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			min-height: 24px;
+		}
+	}
+
+	a.mw-w__screen {
+		color: $mut;
+		font-weight: 500;
+	}
+
+	.mw-w--short {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		padding: 14px 16px;
+
+		p {
+			color: $body;
+		}
+	}
+
+	a.mw-w__go {
+		display: inline-flex;
+		align-items: center;
+		height: 40px;
+		padding: 0 16px;
+		border-radius: 10px;
+		background: $rail;
+		color: #fff;
+		font-weight: 700;
+		white-space: nowrap;
+
+		&:hover {
+			background: #36206f;
+			color: #fff;
+			text-decoration: none;
+		}
+	}
+}

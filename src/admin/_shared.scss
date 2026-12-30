@@ -1,0 +1,230 @@
+// MouseWitness in wp-admin: Geist (assets/admin/fonts, OFL), the violet band,
+// deep #24134D for the one filled button, lines instead of boxes.
+// Shared by the screen (admin.scss) and the Dashboard widget (widget.scss).
+
+$ink: #1e2330;
+$body: #3a434b;
+$mut: #5c626a;
+$line: #dde0e3;
+$acc: #b49bff;
+$onacc: #140a2e;
+$rail: #24134d;
+$step: #f5f1ff;
+$stepl: #dcd3f5;
+$vio: #6a3fe0;
+$red: #c4320a;
+$amb: #b87503;
+$meter: #e6deff;
+$fill: #7b57f5;
+$good: #15803d;
+$phone: 782px;
+
+.mousewitness-root {
+	font-family: "MouseWitness Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	color: $body;
+	font-size: 16px;
+	line-height: 1.45;
+
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+
+	h1,
+	h2,
+	h3,
+	p,
+	ul,
+	ol {
+		margin: 0;
+		padding: 0;
+		font-size: inherit;
+		line-height: inherit;
+		color: inherit;
+	}
+
+	ul,
+	ol {
+		list-style: none;
+	}
+
+	a {
+		color: $vio;
+		font-weight: 600;
+		text-decoration: none;
+
+		&:hover {
+			text-decoration: underline;
+		}
+	}
+
+	:focus-visible {
+		outline: 2px solid $vio;
+		outline-offset: 2px;
+		box-shadow: none;
+	}
+
+	.mw-ext {
+		flex: none;
+		vertical-align: -2px;
+	}
+
+	.mw-dot {
+		display: inline-block;
+		flex: none;
+		width: 9px;
+		height: 9px;
+		border-radius: 50%;
+	}
+
+	.mw-dot--red {
+		background: $red;
+	}
+
+	.mw-dot--amber {
+		background: $amb;
+	}
+
+	.mw-dot--on {
+		background: #fff;
+	}
+
+	.mw-dot--ring {
+		border: 2px solid $onacc;
+	}
+
+	.mw-trunc {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	// Odd sessions: whole rows open the replay.
+	.mw-orow {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: 3px 16px;
+		padding: 14px 0;
+		border-bottom: 1px solid $line;
+		color: $body;
+		font-weight: 400;
+
+		&:hover {
+			text-decoration: none;
+
+			.mw-orow__go {
+				text-decoration: underline;
+			}
+		}
+	}
+
+	.mw-orow__sig {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		min-width: 0;
+		color: $ink;
+		font-size: 16px;
+		font-weight: 600;
+	}
+
+	.mw-orow__when {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		justify-content: flex-end;
+		color: $mut;
+		font-size: 14px;
+		white-space: nowrap;
+
+		.mw-ext {
+			color: $vio;
+		}
+	}
+
+	.mw-orow__meta {
+		padding-inline-start: 19px;
+		overflow: hidden;
+		color: $mut;
+		font-size: 14px;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.mw-orow__time {
+		display: none;
+	}
+
+	.mw-orow__go {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		justify-content: flex-end;
+		color: $vio;
+		font-size: 14px;
+		font-weight: 600;
+		white-space: nowrap;
+	}
+
+	.mw-orow__sum {
+		grid-column: 1 / -1;
+		padding-inline-start: 19px;
+		overflow: hidden;
+		font-size: 15px;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.mw-orow--compact {
+		gap: 2px 12px;
+		padding: 11px 0;
+
+		.mw-orow__sig {
+			gap: 9px;
+			font-size: 14.5px;
+		}
+
+		.mw-dot {
+			width: 8px;
+			height: 8px;
+		}
+
+		.mw-orow__when {
+			font-size: 13.5px;
+		}
+
+		.mw-orow__sum {
+			padding-inline-start: 17px;
+			color: $mut;
+			font-size: 14px;
+		}
+	}
+
+	@media (max-width: $phone) {
+		.mw-orow:not(.mw-orow--compact) {
+			.mw-orow__sig,
+			.mw-orow__meta {
+				grid-column: 1 / -1;
+			}
+
+			.mw-orow__when,
+			.mw-orow__go {
+				display: none;
+			}
+
+			.mw-orow__time {
+				display: inline;
+			}
+
+			.mw-orow__sum {
+				display: -webkit-box;
+				font-size: 14.5px;
+				white-space: normal;
+				-webkit-line-clamp: 2;
+				-webkit-box-orient: vertical;
+			}
+		}
+	}
+}
